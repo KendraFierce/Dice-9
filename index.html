@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correct Dice</title>
+<style>
+  body {
+    margin: 0;
+    background: #0a0a0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .dice-container {
+    width: 200px;
+    height: 200px;
+    perspective: 1000px;
+  }
+
+  .dice {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(.2,.8,.2,1);
+    cursor: pointer;
+  }
+
+  .face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #6b1eff, #39ff14);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3), inset 0 0 20px rgba(255,255,255,0.1);
+  }
+
+  .dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: gold;
+    border-radius: 50%;
+    box-shadow: 0 0 6px #fff, 0 0 15px gold;
+  }
+
+  /* Faces positions */
+  .f1 { transform: rotateY(0deg) translateZ(100px); }
+  .f2 { transform: rotateY(90deg) translateZ(100px); }
+  .f3 { transform: rotateY(180deg) translateZ(100px); }
+  .f4 { transform: rotateY(-90deg) translateZ(100px); }
+  .f5 { transform: rotateX(90deg) translateZ(100px); }
+  .f6 { transform: rotateX(-90deg) translateZ(100px); }
+
+  /* Dot positions for each face (top-left = 10%, etc.) */
+  .face1 .dot { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+  .face2 .dot:nth-child(1) { top: 25%; left: 25%; }
+  .face2 .dot:nth-child(2) { top: 75%; left: 75%; }
+
+  .face3 .dot:nth-child(1) { top: 25%; left: 25%; }
+  .face3 .dot:nth-child(2) { top: 50%; left: 50%; }
+  .face3 .dot:nth-child(3) { top: 75%; left: 75%; }
+
+  .face4 .dot:nth-child(1) { top: 25%; left: 25%; }
+  .face4 .dot:nth-child(2) { top: 25%; left: 75%; }
+  .face4 .dot:nth-child(3) { top: 75%; left: 25%; }
+  .face4 .dot:nth-child(4) { top: 75%; left: 75%; }
+
+  .face5 .dot:nth-child(1) { top: 25%; left: 25%; }
+  .face5 .dot:nth-child(2) { top: 25%; left: 75%; }
+  .face5 .dot:nth-child(3) { top: 50%; left: 50%; }
+  .face5 .dot:nth-child(4) { top: 75%; left: 25%; }
+  .face5 .dot:nth-child(5) { top: 75%; left: 75%; }
+
+  .face6 .dot:nth-child(1) { top: 25%; left: 25%; }
+  .face6 .dot:nth-child(2) { top: 25%; left: 50%; }
+  .face6 .dot:nth-child(3) { top: 25%; left: 75%; }
+  .face6 .dot:nth-child(4) { top: 75%; left: 25%; }
+  .face6 .dot:nth-child(5) { top: 75%; left: 50%; }
+  .face6 .dot:nth-child(6) { top: 75%; left: 75%; }
+
+</style>
+</head>
+<body>
+
+<div class="dice-container">
+  <div class="dice" id="dice">
+    <!-- Face 1 -->
+    <div class="face f1 face1"><div class="dot"></div></div>
+    <!-- Face 2 -->
+    <div class="face f2 face2"><div class="dot"></div><div class="dot"></div></div>
+    <!-- Face 3 -->
+    <div class="face f3 face3"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <!-- Face 4 -->
+    <div class="face f4 face4"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <!-- Face 5 -->
+    <div class="face f5 face5"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    <!-- Face 6 -->
+    <div class="face f6 face6">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const dice = document.getElementById('dice');
+let currentX = 0, currentY = 0;
+const faceTransforms = {
+  1: {x:0, y:0},
+  2: {x:0, y:-90},
+  3: {x:0, y:180},
+  4: {x:0, y:90},
+  5: {x:90, y:0},
+  6: {x:-90, y:0}
+};
+
+dice.addEventListener('click', () => {
+  const roll = Math.floor(Math.random() * 6) + 1;
+  const extraX = (Math.floor(Math.random() * 3) + 1) * 360;
+  const extraY = (Math.floor(Math.random() * 3) + 1) * 360;
+  currentX += extraX + faceTransforms[roll].x;
+  currentY += extraY + faceTransforms[roll].y;
+  dice.style.transform = `rotateX(${currentX}deg) rotateY(${currentY}deg)`;
+});
+</script>
+
+</body>
+</html>
